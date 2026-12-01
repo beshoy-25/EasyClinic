@@ -16,6 +16,11 @@
 - [x] Make the other 6 entities inherit Entity
 - [ ] Translate unique-constraint violations (DbUpdateException) to 409 in Infrastructure
 - [ ] Same duplicate check for MedicalService.Name and AppointmentStatus.Name (decide if needed)
+- [x] Decision: IAppDbContext in Application (EF Core package only, no provider). Handlers return DTOs/Results, never IQueryable or entities.
+- [x] Repository / Unit of Work: not needed (IAppDbContext.SaveChangesAsync is the UoW)
+- [ ] Add FluentValidation to Application (29-3), move validators, drop FluentValidation.AspNetCore from API
+- [ ] Application tests need SQLite in-memory, not the EF InMemory provider (Module 32)
+- [ ] Architecture tests: Application must not reference Infrastructure or any EF provider
 
 ## Course modules skipped (return after Clean Architecture)
 - [ ] Module 21: Performance (Rate Limiting on /login first, then caching)

@@ -5,16 +5,19 @@ using EasyClinic.API.Endpoints;
 using EasyClinic.API.Filters;
 using EasyClinic.API.Middlewares;
 using EasyClinic.API.Options;
+using EasyClinic.Application.Abstractions;
 using EasyClinic.Application.Abstractions.Persistence;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Reflection;
 using System.Text;
+using EasyClinic.Application;
 
 namespace EasyClinic.API
 {
@@ -142,6 +145,9 @@ namespace EasyClinic.API
             builder.Services.AddSingleton(TimeProvider.System);
 
             builder.Services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+
+            builder.Services.AddApplication();
+            builder.Services.AddSingleton<IClinicSettings>(sp => sp.GetRequiredService<IOptions<ClinicSettings>>().Value);
 
             var app = builder.Build();
 

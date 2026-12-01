@@ -1,8 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using EasyClinic.Application.Abstractions;
+using System.ComponentModel.DataAnnotations;
 
 namespace EasyClinic.API.Options
 {
-    public class ClinicSettings
+    public class ClinicSettings :IClinicSettings
     {
         public const string SectionName = "ClinicSettings";
 
@@ -15,7 +16,7 @@ namespace EasyClinic.API.Options
         [Range(1, 24)]
         public int ClosingHour { get; set; }
 
-        [Range(1, 500)]
+        [Range(1, 50)]
         public int MaxAppointmentsPerDay { get; set; }
     }
 }

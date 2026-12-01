@@ -27,4 +27,10 @@ public static class AppointmentErrors
     public static Error StatusNotFound(int statusId) =>
         Error.Validation("Appointment.StatusNotFound",
             $"AppointmentStatus with id {statusId} does not exist.");
+
+    public static Error NotFound(int id) =>
+    Error.NotFound("Appointment.NotFound", $"Appointment with id {id} was not found.");
+    public static Error StatusNotConfigured(string statusName) =>
+    Error.Failure("Appointment.StatusNotConfigured",
+        $"The appointment status '{statusName}' is not configured in the system.");
 }
